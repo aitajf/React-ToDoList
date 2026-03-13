@@ -1,0 +1,209 @@
+/* App layout */
+.app {
+  max-width: 540px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.app-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--color-primary);
+}
+
+/* ── TodoInput ─────────────────────────────────── */
+.todo-input {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.todo-input__field {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.todo-input__field:focus {
+  border-color: var(--color-primary);
+}
+
+.todo-input__btn {
+  padding: 10px 20px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.todo-input__btn:hover {
+  opacity: 0.85;
+}
+
+/* ── FilterBar ─────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.filter-bar__btn {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--color-muted);
+  transition: all 0.15s;
+}
+
+.filter-bar__btn:not(.filter-bar__btn--active):hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* TODO: style the active filter button so it stands out.
+   The class .filter-bar__btn--active is applied in FilterBar.jsx
+   when a button matches the currentFilter.
+   Suggestion: change the background to --color-primary and text to white. */
+.filter-bar__btn--active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ── TodoList ──────────────────────────────────── */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* ── TodoItem ──────────────────────────────────── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: background 0.15s;
+}
+
+.todo-item:hover {
+  background: var(--color-bg);
+}
+
+.todo-item__text {
+  flex: 1;
+  font-size: 15px;
+}
+
+/* TODO: style completed todo text.
+   When .todo-item--done is on the parent <li>, make the text
+   appear "done" — typically line-through + muted color.
+   Hint: .todo-item--done .todo-item__text { ... } */
+
+.todo-item--done .todo-item__text {
+  text-decoration: line-through;
+  color: var(--color-done);
+}
+
+.todo-item__delete {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--color-muted);
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.todo-item:hover .todo-item__delete {
+  opacity: 1;
+}
+
+.todo-item__delete:hover {
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+  border-color: rgba(192, 57, 43, 0.2);
+}
+
+.todo-item__edit {
+  flex: 1;
+  font-size: 15px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  outline: none;
+}
+
+.todo-list--empty {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 14px;
+  padding: 24px 0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-item {
+  animation: slideIn 0.25s ease-out;
+}
+
+/* ── Footer ────────────────────────────────────── */
+.footer {
+  font-size: 13px;
+  color: var(--color-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__clear {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-muted);
+  font-size: 12px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.footer__clear:hover {
+  color: #c0392b;
+  border-color: rgba(192, 57, 43, 0.3);
+  background: rgba(192, 57, 43, 0.06);
+}
